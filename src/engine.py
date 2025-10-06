@@ -1,4 +1,7 @@
 from llama_index.core.base.base_query_engine import BaseQueryEngine
+import os
+from llama_index import VectorStoreIndex
+from llama_index import SimpleDirectoryReader, StorageContext, load_index_from_storage
 
 # 👇 Dummy engine replacement
 class DummyEngine(BaseQueryEngine):
@@ -35,3 +38,17 @@ class DummyEngine(BaseQueryEngine):
             response=f"[DummyEngine] _query called with: '{query_bundle.query_str}'. "
                      f"No real engine is configured yet."
         )
+    def get_index(data, index_name):
+    # Check if the index already exists
+    if os.path.exists(index_name):
+        # Load the index from storage
+        storage_context = StorageContext.from_defaults(persist_dir=index_name)
+        index = load_index_from_storage(storage_context)
+    else:
+        # Create a new index from documents
+        documents = data
+        index = VectorStoreIndex.from_documents(documents=documents, show_progress=True)
+        index.storage_context.persist(persist_dir=index_name)
+    return index
+
+

@@ -4,8 +4,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from src.engine.hackerrank import get_index
-
+#from src.engine.hackerrank import get_index
+from src.engine import DummyEngine
 
 @pytest.fixture
 def setup_data():

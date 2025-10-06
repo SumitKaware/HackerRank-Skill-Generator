@@ -4,7 +4,7 @@ from llama_index.core.agent import ReActAgent
 from llama_index.core.tools import QueryEngineTool, ToolMetadata
 
 from src import llm
-from engine import DummyEngine
+from .engine import DummyEngine
 from src.prompts import CONTEXT, TOOL_DESCRIPTION, TOOL_NAME
 
 
@@ -26,5 +26,4 @@ tools.append(
 
 def get_agent():
     """Returns ReActAgent"""
-    # return ReActAgent.from_tools(tools=tools, llm=llm, context=CONTEXT, verbose=True)
     return ReActAgent(tools=tools, llm=llm, context=CONTEXT, verbose=True)
